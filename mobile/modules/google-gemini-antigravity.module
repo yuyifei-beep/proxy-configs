@@ -1,0 +1,77 @@
+#!name=Google / Gemini / Antigravity 连接优化
+#!desc=屏蔽 Google 系 QUIC (UDP 443) 强制稳定走 TCP/HTTP2，并统一收口 Google、Gemini、AI Studio 与 Antigravity 流量，避免 IP 撕裂、断连与 403 地区风控
+
+[Rule]
+# ==================================================
+# 1. 屏蔽 Google / Gemini / Antigravity 的 QUIC (UDP 443)
+#    作用：避免代理环境下 UDP 丢包或限速导致流式输出卡死、频繁断连、首字延迟高
+# ==================================================
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,google.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googleapis.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googleusercontent.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,gstatic.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,google)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,goog)),REJECT
+
+# ==================================================
+# 2. Antigravity 核心服务与后端 API
+# ==================================================
+DOMAIN-SUFFIX,antigravity.google,PROXY
+DOMAIN-SUFFIX,antigravity-unleash.goog,PROXY
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,daily-cloudcode-pa.sandbox.googleapis.com,PROXY
+DOMAIN-SUFFIX,aicode.googleapis.com,PROXY
+DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,PROXY
+DOMAIN-SUFFIX,aiplatform.googleapis.com,PROXY
+
+# ==================================================
+# 3. Gemini / Google AI Studio / NotebookLM / DeepMind
+# ==================================================
+DOMAIN-SUFFIX,gemini.google.com,PROXY
+DOMAIN-SUFFIX,bard.google.com,PROXY
+DOMAIN-SUFFIX,aistudio.google.com,PROXY
+DOMAIN-SUFFIX,makersuite.google.com,PROXY
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,PROXY
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,PROXY
+DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com,PROXY
+DOMAIN-SUFFIX,geller-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,ai.google.dev,PROXY
+DOMAIN-SUFFIX,deepmind.com,PROXY
+DOMAIN-SUFFIX,deepmind.google,PROXY
+DOMAIN-SUFFIX,notebooklm.google.com,PROXY
+DOMAIN-SUFFIX,notebooklm.google,PROXY
+DOMAIN-SUFFIX,labs.google,PROXY
+DOMAIN-SUFFIX,jules.google.com,PROXY
+DOMAIN-SUFFIX,opal.withgoogle.com,PROXY
+DOMAIN-SUFFIX,stitch.withgoogle.com,PROXY
+
+# ==================================================
+# 4. Google 认证、API 与基础设施统一出口（杜绝 IP 撕裂触发风控 / 403）
+#    注：未包含 YouTube (youtube.com / googlevideo.com)，避免视频流量挤占 AI 优质节点
+# ==================================================
+DOMAIN-SUFFIX,google.com,PROXY
+DOMAIN-SUFFIX,googleapis.com,PROXY
+DOMAIN-SUFFIX,gstatic.com,PROXY
+DOMAIN-SUFFIX,googleusercontent.com,PROXY
+DOMAIN-SUFFIX,google,PROXY
+DOMAIN-SUFFIX,goog,PROXY
+DOMAIN-SUFFIX,google.dev,PROXY
+DOMAIN-SUFFIX,withgoogle.com,PROXY
+DOMAIN-SUFFIX,gvt1.com,PROXY
+DOMAIN-SUFFIX,gvt2.com,PROXY
+DOMAIN-SUFFIX,gvt3.com,PROXY
+DOMAIN-SUFFIX,ggpht.com,PROXY
+DOMAIN-SUFFIX,goo.gl,PROXY
+DOMAIN-SUFFIX,g.co,PROXY
+DOMAIN-SUFFIX,1e100.net,PROXY
+DOMAIN-SUFFIX,firebaseio.com,PROXY
+DOMAIN-SUFFIX,appspot.com,PROXY
+DOMAIN-SUFFIX,google.com.hk,PROXY
+DOMAIN-SUFFIX,google.co.jp,PROXY
+DOMAIN-SUFFIX,google.co.uk,PROXY
+DOMAIN-SUFFIX,googleapis.cn,PROXY
+DOMAIN-SUFFIX,gstatic.cn,PROXY

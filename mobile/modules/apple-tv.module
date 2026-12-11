@@ -1,0 +1,27 @@
+#!name=Apple TV 全局代理
+#!desc=将 iOS Apple TV / Apple TV+ 的核心接口、播放授权、HLS 流、视频 CDN 与下载流量全部走代理
+
+[Rule]
+# 核心服务、网页端与直播
+DOMAIN-SUFFIX,tv.apple.com,PROXY
+DOMAIN-SUFFIX,apple-tv-plus-press.apple.com,PROXY
+DOMAIN-SUFFIX,tv.applemusic.com,PROXY
+DOMAIN-SUFFIX,amp-api.videos.apple.com,PROXY
+
+# iOS Apple TV App 核心接口与播放授权（片库 / Up Next / DRM）
+DOMAIN-SUFFIX,uts-api.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,play-edge.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,play.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,np-edge.itunes.apple.com,PROXY
+
+# HLS 音视频流、订阅视频点播 (SVOD) 与影片/媒体下载
+DOMAIN-SUFFIX,hls.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,hls-amt.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,hls-svod.itunes.apple.com,PROXY
+DOMAIN-SUFFIX,mvod.itunes.apple.com,PROXY
+
+# Apple 视频内容分发 CDN（正片缓冲、预告片与离线下载流量）
+DOMAIN-SUFFIX,v.aaplimg.com,PROXY
+
+# 影片海报与封面静态资源（如希望 App Store 图片直连可注释此行）
+DOMAIN-SUFFIX,mzstatic.com,PROXY

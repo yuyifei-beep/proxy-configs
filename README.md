@@ -1,0 +1,43 @@
+# 代理配置工作区（Proxy Configs）
+
+用于长期保存和维护各平台的代理规则、覆写脚本与模块文件（不含任何机场订阅链接或私人节点信息）。
+
+## 目录结构
+
+```text
+proxy-configs/
+├── README.md
+├── .gitignore
+├── desktop/                                      # 电脑端（Windows / macOS）
+│   └── clash-verge-rev/
+│       └── global-extend-script.js               # Clash Verge Rev 模块化全局扩展脚本
+└── mobile/                                       # 手机端（iOS / iPadOS / tvOS）
+    ├── project-clash/
+    │   └── override-script.js                    # ProjectClash 覆写脚本（独立策略组）
+    └── modules/                                  # Shadowrocket 叠加模块（兼容 ProjectClash）
+        ├── apple-tv.module                       # Apple TV / Apple TV+ 全流量代理
+        ├── youtube.module                        # YouTube 4K 连接优化（屏蔽 QUIC）
+        ├── google-gemini-antigravity.module      # Google / Gemini / Antigravity 优化
+        └── apple-icloud-direct.module            # Apple / iCloud 常规服务直连
+```
+
+## 各客户端导入说明
+
+### 1. 电脑端 — Clash Verge Rev
+- 文件：`desktop/clash-verge-rev/global-extend-script.js`
+- 位置：**订阅 (Profiles)** -> **全局扩展脚本 (Global Extend Script)** -> 粘贴保存。
+- 包含 5 个独立策略组：`🤖 Google & AI`、`▶️ YouTube`、`📺 Apple TV`（以上 3 个默认走主代理），以及 `🍎 Apple / iCloud`、`🎮 Steam 下载`（以上 2 个默认 `DIRECT`，也可随时在面板切任意代理节点）。
+- 后续扩展：直接往顶部 `CUSTOM_GROUPS` 和 `RULE_MODULES` 追加即可，无需改动底部合并引擎。
+
+### 2. 手机端 — ProjectClash (`Clash`)
+- 推荐文件：`mobile/project-clash/override-script.js`
+- 位置：**配置 (Profiles)** -> 选中订阅 -> **覆写 (Override)** -> **覆写脚本 (Override Scripts)** -> 新增脚本并勾选启用。
+- 自动创建 4 个独立策略组：`📺 Apple TV`、`▶️ YouTube`、`🤖 Google & AI`（默认走主代理），以及 `🍎 Apple / iCloud`（默认 `DIRECT`，可随时在面板切代理）。
+- 注意：使用覆写脚本后，请关闭「模块 (Modules)」里同功能的 `.module`，避免规则重复。
+
+### 3. 手机端 — Shadowrocket（小火箭，模块叠加模式）
+- 保留你原有的全局 `.conf` 主配置，在 **配置 -> 模块** 中按需导入并勾选 `mobile/modules/` 下的 `.module` 文件即可。
+- 排序注意：`youtube.module` 排在 `google-gemini-antigravity.module` 前面，`apple-tv.module` 排在 `apple-icloud-direct.module` 前面。
+
+## 安全约定
+- 请勿将包含个人节点密码、机场订阅 URL 的原始订阅文件放入本目录（已在 `.gitignore` 中默认忽略 `secrets/` 和 `*sub*.yaml`）。

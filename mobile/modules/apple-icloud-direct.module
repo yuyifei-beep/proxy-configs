@@ -1,0 +1,14 @@
+#!name=Apple / iCloud 常规服务直连
+#!desc=将 iCloud、Apple 账号、钥匙串及常规苹果服务走直连（若同时启用 Apple TV 模块，请将 Apple TV 模块排在本模块前面）
+
+[Rule]
+DOMAIN-SUFFIX,icloud.com,DIRECT
+DOMAIN-SUFFIX,icloud.com.cn,DIRECT
+DOMAIN-SUFFIX,icloud-content.com,DIRECT
+DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
+DOMAIN-SUFFIX,apple.com,DIRECT
+DOMAIN-SUFFIX,apple.com.cn,DIRECT
+DOMAIN-SUFFIX,me.com,DIRECT
+DOMAIN-SUFFIX,aaplimg.com,DIRECT
+DOMAIN-SUFFIX,cdn-apple.com,DIRECT
+IP-CIDR,17.0.0.0/8,DIRECT,no-resolve

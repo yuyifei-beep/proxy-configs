@@ -1,0 +1,24 @@
+#!name=YouTube 4K 连接优化
+#!desc=屏蔽 YouTube QUIC (UDP 443) 强制走稳定 TCP/HTTP2，优化 4K 视频起播与拖动缓冲（含 YouTube Music）
+
+[Rule]
+# 屏蔽 YouTube QUIC (UDP 443)，避免 4K 视频在代理下 UDP 限速/丢包卡顿
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googlevideo.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,youtube.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,ytimg.com)),REJECT
+
+# YouTube 核心域名、API、视频流与静态资源
+DOMAIN-SUFFIX,youtube.com,PROXY
+DOMAIN-SUFFIX,youtu.be,PROXY
+DOMAIN-SUFFIX,googlevideo.com,PROXY
+DOMAIN-SUFFIX,ytimg.com,PROXY
+DOMAIN-SUFFIX,yt.be,PROXY
+DOMAIN-SUFFIX,youtube-nocookie.com,PROXY
+DOMAIN-SUFFIX,youtubeeducation.com,PROXY
+DOMAIN-SUFFIX,youtubekids.com,PROXY
+DOMAIN-SUFFIX,youtubego.com,PROXY
+DOMAIN-SUFFIX,withyoutube.com,PROXY
+DOMAIN-SUFFIX,youtubei.googleapis.com,PROXY
+DOMAIN-SUFFIX,youtube.googleapis.com,PROXY
+DOMAIN-SUFFIX,yt3.ggpht.com,PROXY
+DOMAIN-SUFFIX,yt4.ggpht.com,PROXY
