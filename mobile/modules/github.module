@@ -1,0 +1,15 @@
+#!name=GitHub 代理分流
+#!desc=统一收口 GitHub 主站、Raw、Releases 与下载 CDN 流量走代理
+
+[Rule]
+DOMAIN-SUFFIX,github.com,PROXY
+DOMAIN-SUFFIX,githubusercontent.com,PROXY
+DOMAIN-SUFFIX,githubassets.com,PROXY
+DOMAIN-SUFFIX,github.io,PROXY
+DOMAIN-SUFFIX,github.dev,PROXY
+DOMAIN-SUFFIX,githubapp.com,PROXY
+DOMAIN-SUFFIX,ghcr.io,PROXY
+DOMAIN-SUFFIX,git.io,PROXY
+DOMAIN-SUFFIX,githubstatus.com,PROXY
+DOMAIN-SUFFIX,githubcopilot.com,PROXY
+DOMAIN-SUFFIX,githubnext.com,PROXY

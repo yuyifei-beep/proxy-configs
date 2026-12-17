@@ -1,6 +1,6 @@
 // =========================================================================
 // ProjectClash (iOS / macOS / tvOS) 专属覆写脚本（模块化版）
-// 作用：自动创建 📺 Apple TV、▶️ YouTube、🤖 Google & AI、🍎 Apple / iCloud 四个独立策略组
+// 作用：自动创建 📺 Apple TV、▶️ YouTube、🤖 Google & AI、🐙 GitHub、🍎 Apple / iCloud 五个独立策略组
 // 用法：在 ProjectClash「配置 -> 覆写 -> 覆写脚本 (Override Scripts)」中新建粘贴并勾选启用
 // =========================================================================
 
@@ -11,6 +11,7 @@ const CUSTOM_GROUPS = [
   { name: "📺 Apple TV", defaultDirect: false },
   { name: "▶️ YouTube", defaultDirect: false },
   { name: "🤖 Google & AI", defaultDirect: false },
+  { name: "🐙 GitHub", defaultDirect: false },
   { name: "🍎 Apple / iCloud", defaultDirect: true },
 ];
 
@@ -124,7 +125,22 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,gstatic.cn,🤖 Google & AI",
   ],
 
-  // --- 模块 4：Apple / iCloud 常规服务（策略组默认 DIRECT，不影响上面的 Apple TV+，也可随时切代理） ---
+  // --- 模块 4：GitHub 与下载 CDN（独立选高速节点，避免默认直连或慢节点） ---
+  github: [
+    "DOMAIN-SUFFIX,github.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubassets.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,github.io,🐙 GitHub",
+    "DOMAIN-SUFFIX,github.dev,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubapp.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,ghcr.io,🐙 GitHub",
+    "DOMAIN-SUFFIX,git.io,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubstatus.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubcopilot.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubnext.com,🐙 GitHub",
+  ],
+
+  // --- 模块 5：Apple / iCloud 常规服务（策略组默认 DIRECT，不影响上面的 Apple TV+，也可随时切代理） ---
   appleDirect: [
     "DOMAIN-SUFFIX,icloud.com,🍎 Apple / iCloud",
     "DOMAIN-SUFFIX,icloud.com.cn,🍎 Apple / iCloud",
@@ -138,7 +154,7 @@ const RULE_MODULES = {
     "IP-CIDR,17.0.0.0/8,🍎 Apple / iCloud,no-resolve",
   ],
 
-  // --- 模块 5：以后新增自定义规则直接往这里加 ---
+  // --- 模块 6：以后新增自定义规则直接往这里加 ---
   myCustomRules: [
     // 示例：
     // "DOMAIN-SUFFIX,example.com,DIRECT",
