@@ -10,6 +10,7 @@
 const CUSTOM_GROUPS = [
   { name: "🤖 Google & AI", defaultDirect: false },
   { name: "▶️ YouTube", defaultDirect: false },
+  { name: "🐙 GitHub", defaultDirect: false },
   { name: "📺 Apple TV", defaultDirect: false },
   { name: "🍎 Apple / iCloud", defaultDirect: true },
   { name: "🎮 Steam 下载", defaultDirect: true },
@@ -108,7 +109,22 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,gstatic.cn,🤖 Google & AI",
   ],
 
-  // --- 模块 3：Apple TV / Apple TV+（置于 Apple / iCloud 策略之前，确保走独立代理组） ---
+  // --- 模块 3：GitHub 与下载 CDN（独立选高速节点，避免默认直连或慢节点导致下载只有几十 KB/s） ---
+  github: [
+    "DOMAIN-SUFFIX,github.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubassets.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,github.io,🐙 GitHub",
+    "DOMAIN-SUFFIX,github.dev,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubapp.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,ghcr.io,🐙 GitHub",
+    "DOMAIN-SUFFIX,git.io,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubstatus.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubcopilot.com,🐙 GitHub",
+    "DOMAIN-SUFFIX,githubnext.com,🐙 GitHub",
+  ],
+
+  // --- 模块 4：Apple TV / Apple TV+（置于 Apple / iCloud 策略之前，确保走独立代理组） ---
   appleTV: [
     "DOMAIN-SUFFIX,tv.apple.com,📺 Apple TV",
     "DOMAIN-SUFFIX,apple-tv-plus-press.apple.com,📺 Apple TV",
@@ -127,7 +143,7 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,mzstatic.com,📺 Apple TV",
   ],
 
-  // --- 模块 4：Apple / iCloud 账号与钥匙串（策略组默认 DIRECT，可随时在面板切代理） ---
+  // --- 模块 5：Apple / iCloud 账号与钥匙串（策略组默认 DIRECT，可随时在面板切代理） ---
   appleDirect: [
     "DOMAIN-SUFFIX,icloud.com,🍎 Apple / iCloud",
     "DOMAIN-SUFFIX,icloud.com.cn,🍎 Apple / iCloud",
@@ -141,7 +157,7 @@ const RULE_MODULES = {
     "IP-CIDR,17.0.0.0/8,🍎 Apple / iCloud,no-resolve",
   ],
 
-  // --- 模块 5：Steam 游戏 / Dota 2 下载（策略组默认 DIRECT，不影响商店与社区走代理） ---
+  // --- 模块 6：Steam 游戏 / Dota 2 下载（策略组默认 DIRECT，不影响商店与社区走代理） ---
   steamDownload: [
     "DOMAIN-SUFFIX,steamcontent.com,🎮 Steam 下载",
     "DOMAIN-SUFFIX,steamusercontent.com,🎮 Steam 下载",
@@ -156,7 +172,7 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,xz.pphimalayanrt.com,🎮 Steam 下载",
   ],
 
-  // --- 模块 6：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
+  // --- 模块 7：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
   myCustomRules: [
     // 示例（取消注释即可生效）：
     // "DOMAIN-SUFFIX,example.com,DIRECT",
