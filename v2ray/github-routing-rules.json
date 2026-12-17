@@ -1,0 +1,43 @@
+[
+  {
+    "enabled": true,
+    "outboundTag": "proxy",
+    "domain": [
+      "geosite:github",
+      "domain:github.com",
+      "domain:githubusercontent.com",
+      "domain:githubassets.com",
+      "domain:github.io",
+      "domain:github.dev",
+      "domain:githubapp.com",
+      "domain:ghcr.io",
+      "domain:git.io",
+      "domain:githubstatus.com",
+      "domain:githubcopilot.com",
+      "domain:githubnext.com",
+      "domain:github.blog",
+      "domain:github.community"
+    ]
+  },
+  {
+    "enabled": true,
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:private",
+      "geosite:cn"
+    ]
+  },
+  {
+    "enabled": true,
+    "outboundTag": "direct",
+    "ip": [
+      "geoip:private",
+      "geoip:cn"
+    ]
+  },
+  {
+    "enabled": true,
+    "outboundTag": "proxy",
+    "port": "0-65535"
+  }
+]
