@@ -42,7 +42,7 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,yt4.ggpht.com,▶️ YouTube",
   ],
 
-  // --- 模块 2：Google / Gemini / Antigravity 连接优化 ---
+  // --- 模块 2：Google / Google Drive / Gemini / Antigravity 连接优化 ---
   googleAndAI: [
     // 屏蔽 Google 系 QUIC (UDP 443)，强制走稳定 TCP/HTTP2/gRPC
     "AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,google.com)),REJECT",
@@ -83,6 +83,27 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,jules.google.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,opal.withgoogle.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,stitch.withgoogle.com,🤖 Google & AI",
+
+    // Google Drive / Google Docs 云端硬盘、协作文档与桌面同步客户端
+    "PROCESS-NAME,GoogleDriveFS.exe,🤖 Google & AI",
+    "PROCESS-NAME,googledrivesync.exe,🤖 Google & AI",
+    "PROCESS-NAME,Google Drive,🤖 Google & AI",
+    "PROCESS-NAME,BackupandSync,🤖 Google & AI",
+    "DOMAIN-SUFFIX,drive.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,drive.usercontent.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,docs.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,sheets.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,slides.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,forms.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,script.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,script.googleusercontent.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,drive-thirdparty.googleusercontent.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,drivefrontend-pa.googleapis.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,clients6.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,googledrive.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,googledocs.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,googleapps.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,gsuite.com,🤖 Google & AI",
 
     // Google 认证、API 与基础设施统一出口（不含 YouTube）
     "DOMAIN-SUFFIX,google.com,🤖 Google & AI",

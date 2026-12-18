@@ -1,5 +1,5 @@
-#!name=Google / Gemini / Antigravity 连接优化
-#!desc=屏蔽 Google 系 QUIC (UDP 443) 强制稳定走 TCP/HTTP2，并统一收口 Google、Gemini、AI Studio 与 Antigravity 流量，避免 IP 撕裂、断连与 403 地区风控
+#!name=Google / Drive / Gemini / Antigravity 连接优化
+#!desc=屏蔽 Google 系 QUIC (UDP 443) 强制稳定走 TCP/HTTP2，并统一收口 Google、Google Drive/Docs、Gemini、AI Studio 与 Antigravity 流量，避免 IP 撕裂、断连与 403 地区风控
 
 [Rule]
 # ==================================================
@@ -50,7 +50,26 @@ DOMAIN-SUFFIX,opal.withgoogle.com,PROXY
 DOMAIN-SUFFIX,stitch.withgoogle.com,PROXY
 
 # ==================================================
-# 4. Google 认证、API 与基础设施统一出口（杜绝 IP 撕裂触发风控 / 403）
+# 4. Google Drive / Google Docs 云端硬盘与文档协作
+# ==================================================
+DOMAIN-SUFFIX,drive.google.com,PROXY
+DOMAIN-SUFFIX,drive.usercontent.google.com,PROXY
+DOMAIN-SUFFIX,docs.google.com,PROXY
+DOMAIN-SUFFIX,sheets.google.com,PROXY
+DOMAIN-SUFFIX,slides.google.com,PROXY
+DOMAIN-SUFFIX,forms.google.com,PROXY
+DOMAIN-SUFFIX,script.google.com,PROXY
+DOMAIN-SUFFIX,script.googleusercontent.com,PROXY
+DOMAIN-SUFFIX,drive-thirdparty.googleusercontent.com,PROXY
+DOMAIN-SUFFIX,drivefrontend-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,clients6.google.com,PROXY
+DOMAIN-SUFFIX,googledrive.com,PROXY
+DOMAIN-SUFFIX,googledocs.com,PROXY
+DOMAIN-SUFFIX,googleapps.com,PROXY
+DOMAIN-SUFFIX,gsuite.com,PROXY
+
+# ==================================================
+# 5. Google 认证、API 与基础设施统一出口（杜绝 IP 撕裂触发风控 / 403）
 #    注：未包含 YouTube (youtube.com / googlevideo.com)，避免视频流量挤占 AI 优质节点
 # ==================================================
 DOMAIN-SUFFIX,google.com,PROXY

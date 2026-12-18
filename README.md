@@ -14,7 +14,7 @@
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/apple-icloud-direct.module
 - YouTube 4K 优化：
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/youtube.module
-- Google / Gemini / Antigravity 优化：
+- Google / Drive / Gemini / Antigravity 优化：
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/google-gemini-antigravity.module
 - GitHub 代理分流：
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/github.module
@@ -41,7 +41,7 @@ proxy-configs/
     └── modules/                                  # Shadowrocket 叠加模块（兼容 ProjectClash）
         ├── apple-tv.module                       # Apple TV / Apple TV+ 全流量代理
         ├── youtube.module                        # YouTube 4K 连接优化（屏蔽 QUIC）
-        ├── google-gemini-antigravity.module      # Google / Gemini / Antigravity 优化
+        ├── google-gemini-antigravity.module      # Google / Drive / Gemini / Antigravity 优化
         ├── github.module                         # GitHub 主站与下载 CDN 代理
         └── apple-icloud-direct.module            # Apple / iCloud 常规服务直连
 ```
