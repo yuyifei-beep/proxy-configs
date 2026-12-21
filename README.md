@@ -19,7 +19,7 @@
 - GitHub 代理分流：
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/github.module
 
-### 电脑端 Clash Verge Rev（全局扩展脚本 — 含 6 个独立策略组）
+### 电脑端 Clash Verge Rev（全局扩展脚本 — 含 8 个独立策略组）
 - https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/desktop/clash-verge-rev/global-extend-script.js
 
 > **免代理备用直链**：如未开代理时无法访问 `raw.githubusercontent.com`，可将链接前缀替换为 `https://cdn.jsdelivr.net/gh/yuyifei-beep/proxy-configs@main/`（注意 CDN 可能有短暂缓存延迟）。
@@ -51,7 +51,7 @@ proxy-configs/
 ### 1. 电脑端 — Clash Verge Rev
 - 文件：`desktop/clash-verge-rev/global-extend-script.js`
 - 位置：**订阅 (Profiles)** -> **全局扩展脚本 (Global Extend Script)** -> 粘贴保存。
-- 包含 6 个独立策略组：`🤖 Google & AI`、`▶️ YouTube`、`🐙 GitHub`、`📺 Apple TV`（以上 4 个默认走主代理），以及 `🍎 Apple / iCloud`、`🎮 Steam 下载`（以上 2 个默认 `DIRECT`，也可随时在面板切任意代理节点）。
+- 包含 8 个独立策略组：`🤖 Google & AI`、`▶️ YouTube`、`🐙 GitHub`、`📺 Apple TV`（以上 4 个默认走主代理），以及 `🍎 Apple / iCloud`、`🎮 Steam 下载`、`🪟 微软商店下载`、`🔧 华硕更新`（以上 4 个默认 `DIRECT`，也可随时在面板切任意代理节点）。
 - 后续扩展：直接往顶部 `CUSTOM_GROUPS` 和 `RULE_MODULES` 追加即可，无需改动底部合并引擎。
 
 ### 2. 手机端 — ProjectClash (`Clash`)

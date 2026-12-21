@@ -14,6 +14,8 @@ const CUSTOM_GROUPS = [
   { name: "📺 Apple TV", defaultDirect: false },
   { name: "🍎 Apple / iCloud", defaultDirect: true },
   { name: "🎮 Steam 下载", defaultDirect: true },
+  { name: "🪟 微软商店下载", defaultDirect: true },
+  { name: "🔧 华硕更新", defaultDirect: true },
 ];
 
 // 【2. 规则模块区】按顺序置顶生效，以后直接新增模块或往 myCustomRules 里加行即可
@@ -193,7 +195,29 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,xz.pphimalayanrt.com,🎮 Steam 下载",
   ],
 
-  // --- 模块 7：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
+  // --- 模块 7：Microsoft Store / Windows 更新下载（策略组默认 DIRECT 不消耗流量；遇 503 限流或慢速可在面板一键切代理） ---
+  microsoftStoreDownload: [
+    // 微软商店与传递优化 (Delivery Optimization)，含 *.tlu.dl / *.dl / fe3cr 等全部子域
+    "DOMAIN-SUFFIX,delivery.mp.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,do.dsp.mp.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,storeedgefd.dsx.mp.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,displaycatalog.mp.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,licensing.mp.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,purchase.mp.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,store-images.s-microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,emdl.ws.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,update.microsoft.com,🪟 微软商店下载",
+    "DOMAIN-SUFFIX,windowsupdate.com,🪟 微软商店下载",
+  ],
+
+  // --- 模块 8：华硕更新 / Armoury Crate 奥创中心（策略组默认 DIRECT；遇海外接口抽风可在面板一键切代理） ---
+  asusUpdate: [
+    "DOMAIN-SUFFIX,asus.com.cn,🔧 华硕更新",
+    "DOMAIN-SUFFIX,asus.com,🔧 华硕更新",
+    "DOMAIN-SUFFIX,rogsvc.com,🔧 华硕更新",
+  ],
+
+  // --- 模块 9：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
   myCustomRules: [
     // 示例（取消注释即可生效）：
     // "DOMAIN-SUFFIX,example.com,DIRECT",
