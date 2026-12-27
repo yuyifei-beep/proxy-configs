@@ -78,7 +78,7 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,aiplatform.googleapis.com,🤖 Google & AI",
 
-    // Gemini / Google AI Studio / NotebookLM / DeepMind
+    // Gemini / NotebookLM / Colab / Google AI Studio / DeepMind
     "DOMAIN-SUFFIX,gemini.google.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,bard.google.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,aistudio.google.com,🤖 Google & AI",
@@ -95,6 +95,16 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,deepmind.google,🤖 Google & AI",
     "DOMAIN-SUFFIX,notebooklm.google.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,notebooklm.google,🤖 Google & AI",
+    "DOMAIN-SUFFIX,notebook.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,notebook.google,🤖 Google & AI",
+    "DOMAIN-SUFFIX,notebooklm.googleapis.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,notebooklm-pa.googleapis.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,tailwind-pa.googleapis.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,labstailwind-pa.googleapis.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,labstailwind.pa.googleapis.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,colab.research.google.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,colab.google,🤖 Google & AI",
+    "DOMAIN-SUFFIX,colaboratory.usercontent.google.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,labs.google,🤖 Google & AI",
     "DOMAIN-SUFFIX,jules.google.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,opal.withgoogle.com,🤖 Google & AI",

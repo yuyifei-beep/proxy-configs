@@ -26,7 +26,7 @@ DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,PROXY
 DOMAIN-SUFFIX,aiplatform.googleapis.com,PROXY
 
 # ==================================================
-# 3. Gemini / Google AI Studio / NotebookLM / DeepMind
+# 3. Gemini / NotebookLM / Colab / Google AI Studio / DeepMind
 # ==================================================
 DOMAIN-SUFFIX,gemini.google.com,PROXY
 DOMAIN-SUFFIX,bard.google.com,PROXY
@@ -44,6 +44,16 @@ DOMAIN-SUFFIX,deepmind.com,PROXY
 DOMAIN-SUFFIX,deepmind.google,PROXY
 DOMAIN-SUFFIX,notebooklm.google.com,PROXY
 DOMAIN-SUFFIX,notebooklm.google,PROXY
+DOMAIN-SUFFIX,notebook.google.com,PROXY
+DOMAIN-SUFFIX,notebook.google,PROXY
+DOMAIN-SUFFIX,notebooklm.googleapis.com,PROXY
+DOMAIN-SUFFIX,notebooklm-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,tailwind-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,labstailwind-pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com,PROXY
+DOMAIN-SUFFIX,colab.research.google.com,PROXY
+DOMAIN-SUFFIX,colab.google,PROXY
+DOMAIN-SUFFIX,colaboratory.usercontent.google.com,PROXY
 DOMAIN-SUFFIX,labs.google,PROXY
 DOMAIN-SUFFIX,jules.google.com,PROXY
 DOMAIN-SUFFIX,opal.withgoogle.com,PROXY
