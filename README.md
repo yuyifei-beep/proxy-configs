@@ -18,6 +18,8 @@
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/google-gemini-antigravity.module
 - GitHub 代理分流：
   https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/github.module
+- 隐私与统计上报拦截（可选）：
+  https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/mobile/modules/analytics-reject.module
 
 ### 电脑端 Clash Verge Rev（全局扩展脚本 — 含 8 个独立策略组）
 - https://raw.githubusercontent.com/yuyifei-beep/proxy-configs/main/desktop/clash-verge-rev/global-extend-script.js
@@ -43,7 +45,8 @@ proxy-configs/
         ├── youtube.module                        # YouTube 4K 连接优化（屏蔽 QUIC）
         ├── google-gemini-antigravity.module      # Google / Drive / Gemini / Antigravity 优化
         ├── github.module                         # GitHub 主站与下载 CDN 代理
-        └── apple-icloud-direct.module            # Apple / iCloud 常规服务直连
+        ├── apple-icloud-direct.module            # Apple / iCloud 常规服务直连
+        └── analytics-reject.module               # Google Firebase 统计遥测拦截（可选）
 ```
 
 ## 各客户端导入说明

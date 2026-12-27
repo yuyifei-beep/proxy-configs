@@ -227,7 +227,14 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,rogsvc.com,🔧 华硕更新",
   ],
 
-  // --- 模块 9：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
+  // --- 模块 9：隐私与统计上报拦截（阻断 Google Firebase Analytics 等纯遥测域名，不影响正常功能） ---
+  analyticsReject: [
+    "DOMAIN-SUFFIX,app-analytics-services.com,REJECT",
+    "DOMAIN-SUFFIX,app-analytics-services-att.com,REJECT",
+    "DOMAIN-SUFFIX,app-measurement.com,REJECT",
+  ],
+
+  // --- 模块 10：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
   myCustomRules: [
     // 示例（取消注释即可生效）：
     // "DOMAIN-SUFFIX,example.com,DIRECT",
