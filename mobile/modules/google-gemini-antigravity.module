@@ -1,9 +1,20 @@
 #!name=Google / Drive / Gemini / Antigravity 连接优化
-#!desc=统一收口 Google、Google Drive/Docs、Gemini、NotebookLM、AI Studio 与 Antigravity 流量走代理（纯标准单行规则，避免 IP 撕裂、断连与 403 地区风控）
+#!desc=屏蔽 Google 系 QUIC (UDP 443) 强制稳定走 TCP/HTTP2，并统一收口 Google、Google Drive/Docs、Gemini、AI Studio 与 Antigravity 流量，避免 IP 撕裂、断连与 403 地区风控
 
 [Rule]
 # ==================================================
-# 1. Antigravity 核心服务与后端 API
+# 1. 屏蔽 Google / Gemini / Antigravity 的 QUIC (UDP 443)
+#    作用：避免代理环境下 UDP 丢包或限速导致流式输出卡死、频繁断连、首字延迟高
+# ==================================================
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,google.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googleapis.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,googleusercontent.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,gstatic.com)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,google)),REJECT
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,goog)),REJECT
+
+# ==================================================
+# 2. Antigravity 核心服务与后端 API
 # ==================================================
 DOMAIN-SUFFIX,antigravity.google,PROXY
 DOMAIN-SUFFIX,antigravity-unleash.goog,PROXY
@@ -15,7 +26,7 @@ DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,PROXY
 DOMAIN-SUFFIX,aiplatform.googleapis.com,PROXY
 
 # ==================================================
-# 2. Gemini / NotebookLM / Colab / Google AI Studio / DeepMind
+# 3. Gemini / NotebookLM / Colab / Google AI Studio / DeepMind
 # ==================================================
 DOMAIN-SUFFIX,gemini.google.com,PROXY
 DOMAIN-SUFFIX,bard.google.com,PROXY
@@ -49,7 +60,7 @@ DOMAIN-SUFFIX,opal.withgoogle.com,PROXY
 DOMAIN-SUFFIX,stitch.withgoogle.com,PROXY
 
 # ==================================================
-# 3. Google Drive / Google Docs 云端硬盘与文档协作
+# 4. Google Drive / Google Docs 云端硬盘与文档协作
 # ==================================================
 DOMAIN-SUFFIX,drive.google.com,PROXY
 DOMAIN-SUFFIX,drive.usercontent.google.com,PROXY
@@ -68,7 +79,7 @@ DOMAIN-SUFFIX,googleapps.com,PROXY
 DOMAIN-SUFFIX,gsuite.com,PROXY
 
 # ==================================================
-# 4. Google 认证、API 与基础设施统一出口（杜绝 IP 撕裂触发风控 / 403）
+# 5. Google 认证、API 与基础设施统一出口（杜绝 IP 撕裂触发风控 / 403）
 #    注：未包含 YouTube (youtube.com / googlevideo.com)，避免视频流量挤占 AI 优质节点
 # ==================================================
 DOMAIN-SUFFIX,google.com,PROXY
@@ -87,9 +98,6 @@ DOMAIN-SUFFIX,goo.gl,PROXY
 DOMAIN-SUFFIX,g.co,PROXY
 DOMAIN-SUFFIX,1e100.net,PROXY
 DOMAIN-SUFFIX,firebaseio.com,PROXY
-DOMAIN-SUFFIX,app-analytics-services.com,PROXY
-DOMAIN-SUFFIX,app-analytics-services-att.com,PROXY
-DOMAIN-SUFFIX,app-measurement.com,PROXY
 DOMAIN-SUFFIX,appspot.com,PROXY
 DOMAIN-SUFFIX,google.com.hk,PROXY
 DOMAIN-SUFFIX,google.co.jp,PROXY
