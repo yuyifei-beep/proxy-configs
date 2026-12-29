@@ -40,7 +40,7 @@ proxy-configs/
     │   └── override-script.js                    # ProjectClash 覆写脚本（独立策略组）
     └── modules/                                  # Shadowrocket 叠加模块（兼容 ProjectClash）
         ├── apple-tv.module                       # Apple TV / Apple TV+ 全流量代理
-        ├── youtube.module                        # YouTube 4K 连接优化（屏蔽 QUIC）
+        ├── youtube.module                        # YouTube / YouTube Music 代理分流
         ├── google-gemini-antigravity.module      # Google / Drive / Gemini / Antigravity 优化
         ├── github.module                         # GitHub 主站与下载 CDN 代理
         └── apple-icloud-direct.module            # Apple / iCloud 常规服务直连
