@@ -98,6 +98,9 @@ DOMAIN-SUFFIX,goo.gl,PROXY
 DOMAIN-SUFFIX,g.co,PROXY
 DOMAIN-SUFFIX,1e100.net,PROXY
 DOMAIN-SUFFIX,firebaseio.com,PROXY
+DOMAIN-SUFFIX,app-analytics-services.com,PROXY
+DOMAIN-SUFFIX,app-analytics-services-att.com,PROXY
+DOMAIN-SUFFIX,app-measurement.com,PROXY
 DOMAIN-SUFFIX,appspot.com,PROXY
 DOMAIN-SUFFIX,google.com.hk,PROXY
 DOMAIN-SUFFIX,google.co.jp,PROXY

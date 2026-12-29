@@ -144,6 +144,9 @@ const RULE_MODULES = {
     "DOMAIN-SUFFIX,g.co,🤖 Google & AI",
     "DOMAIN-SUFFIX,1e100.net,🤖 Google & AI",
     "DOMAIN-SUFFIX,firebaseio.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,app-analytics-services.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,app-analytics-services-att.com,🤖 Google & AI",
+    "DOMAIN-SUFFIX,app-measurement.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,appspot.com,🤖 Google & AI",
     "DOMAIN-SUFFIX,google.com.hk,🤖 Google & AI",
     "DOMAIN-SUFFIX,google.co.jp,🤖 Google & AI",
@@ -181,14 +184,7 @@ const RULE_MODULES = {
     "IP-CIDR,17.0.0.0/8,🍎 Apple / iCloud,no-resolve",
   ],
 
-  // --- 模块 6：隐私与统计上报拦截（阻断 Google Firebase Analytics 等纯遥测域名，不影响正常功能） ---
-  analyticsReject: [
-    "DOMAIN-SUFFIX,app-analytics-services.com,REJECT",
-    "DOMAIN-SUFFIX,app-analytics-services-att.com,REJECT",
-    "DOMAIN-SUFFIX,app-measurement.com,REJECT",
-  ],
-
-  // --- 模块 7：以后新增自定义规则直接往这里加 ---
+  // --- 模块 6：以后新增自定义规则直接往这里加 ---
   myCustomRules: [
     // 示例：
     // "DOMAIN-SUFFIX,example.com,DIRECT",
