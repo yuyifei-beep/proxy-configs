@@ -181,11 +181,12 @@ const RULE_MODULES = {
     "IP-CIDR,17.0.0.0/8,🍎 Apple / iCloud,no-resolve",
   ],
 
-  // --- 模块 6：隐私与统计上报拦截（阻断 Google Firebase Analytics 等纯遥测域名，不影响正常功能） ---
+  // --- 模块 6：隐私与统计上报拦截（阻断 Google Firebase Analytics / Crashlytics 等纯遥测域名，不影响正常功能） ---
   analyticsReject: [
     "DOMAIN-SUFFIX,app-analytics-services.com,REJECT",
     "DOMAIN-SUFFIX,app-analytics-services-att.com,REJECT",
     "DOMAIN-SUFFIX,app-measurement.com,REJECT",
+    "DOMAIN-SUFFIX,crashlytics.com,REJECT",
   ],
 
   // --- 模块 7：以后新增自定义规则直接往这里加 ---

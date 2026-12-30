@@ -1,7 +1,8 @@
 #!name=隐私与统计上报拦截
-#!desc=拦截 Google Firebase Analytics 等纯遥测统计上报域名，节省代理流量并减少后台追踪，不影响 App 正常功能
+#!desc=拦截 Google Firebase Analytics 与 Crashlytics 纯遥测及崩溃诊断上报域名，节省代理流量并减少后台追踪，不影响 App 正常功能
 
 [Rule]
 DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 DOMAIN-SUFFIX,app-analytics-services-att.com,REJECT
 DOMAIN-SUFFIX,app-measurement.com,REJECT
+DOMAIN-SUFFIX,crashlytics.com,REJECT
