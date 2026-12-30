@@ -237,9 +237,8 @@ const RULE_MODULES = {
 
   // --- 模块 10：日常新增规则区（以后想加新规则，直接往这里加行即可） ---
   myCustomRules: [
-    // 示例（取消注释即可生效）：
-    // "DOMAIN-SUFFIX,example.com,DIRECT",
-    // "DOMAIN-SUFFIX,openai.com,🤖 Google & AI",
+    // 个人域名永久直连（匹配主域及全部子域名）
+    "DOMAIN-SUFFIX,yuyifei.cn,DIRECT",
   ],
 };
 

@@ -191,8 +191,8 @@ const RULE_MODULES = {
 
   // --- 模块 7：以后新增自定义规则直接往这里加 ---
   myCustomRules: [
-    // 示例：
-    // "DOMAIN-SUFFIX,example.com,DIRECT",
+    // 个人域名永久直连（匹配主域及全部子域名）
+    "DOMAIN-SUFFIX,yuyifei.cn,DIRECT",
   ],
 };
 

@@ -1,0 +1,5 @@
+#!name=自定义永久直连
+#!desc=将指定域名（含主域及全部子域名）永久走直连，不经过代理
+
+[Rule]
+DOMAIN-SUFFIX,yuyifei.cn,DIRECT
